@@ -1,0 +1,40 @@
+{
+  "name": "llm-speedtest",
+  "version": "0.1.0",
+  "description": "Speedtest.net for LLM inference — benchmark TTFT, tokens/sec, jitter, and latency across providers",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "llm-speedtest": "dist/cli/cli/index.js"
+  },
+  "files": [
+    "dist/cli"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && npm run build:cli",
+    "build:cli": "tsc -p tsconfig.cli.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cli": "node src/cli/index.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
