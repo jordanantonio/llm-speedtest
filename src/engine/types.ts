@@ -42,3 +42,19 @@ export interface RunResult {
   timeline: TimelinePoint[];
   text: string;
 }
+
+/** One target's result, averaged over one or more runs. */
+export interface BenchmarkResult {
+  provider: string;
+  model: string;
+  suite: string;
+  startedAt: string;
+  runs: number;
+  /** Mean of each metric across runs. */
+  metrics: RunMetrics;
+  /** Run-to-run standard deviation of the headline metrics. */
+  stdev: { ttftMs: number; decodeTps: number };
+  /** Timeline of the most representative run. */
+  timeline: TimelinePoint[];
+  text: string;
+}
