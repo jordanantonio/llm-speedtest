@@ -15,7 +15,7 @@ async function profile(gaps: number[], tokensPerChunk = 1) {
 
 describe('StreamProfiler', () => {
   it('computes TTFT, TPOT, throughput and decode rate', async () => {
-    // tokens arriving in (now - window, now]; first token after 200ms, then 10 tokens 20ms apart
+    // first token after 200ms, then 10 tokens 20ms apart
     const { p } = await profile([200, ...Array(10).fill(20)]);
     const { metrics, timeline } = p.finish();
     expect(metrics.ttftMs).toBe(200);

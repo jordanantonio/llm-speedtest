@@ -65,6 +65,7 @@ export class StreamProfiler {
     if (this.chunks.length === 0) return 0;
     const now = this.elapsed();
     const from = Math.max(now - windowMs, this.chunks[0].t);
+    // count tokens arriving in (from, now] so the boundary chunk is not double counted
     let tokens = 0;
     for (let i = this.chunks.length - 1; i >= 0 && this.chunks[i].t > from; i--) tokens += this.chunks[i].tokens;
     const span = now - from;
