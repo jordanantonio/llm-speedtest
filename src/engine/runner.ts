@@ -1,0 +1,77 @@
+import type { PromptSuite } from '../suites/index.ts';
+import type { Provider } from '../providers/types.ts';
+import { aggregateRuns } from './aggregate.ts';
+import { realClock, type Clock } from './clock.ts';
+import { lookupPricing } from './pricing.ts';
+import { StreamProfiler, type Pricing, type Usage } from './profiler.ts';
+import type { BenchmarkResult, RunResult, TimelinePoint } from './types.ts';
+
+export interface LiveUpdate {
+  run: number;
+  runs: number;
+  /** Ms since this run started. */
+  elapsedMs: number;
+  outputTokens: number;
+  /** Rolling tokens/sec over the last second. */
+  liveTps: number;
+  ttftMs?: number;
+  point?: TimelinePoint;
+  done: boolean;
+}
+
+export interface RunOptions {
+  provider: Provider;
+  model: string;
+  suite: PromptSuite;
+  runs?: number;
+  /** Overrides the suite's maxTokens. */
+  maxTokens?: number;
+  pricing?: Pricing;
+  clock?: Clock;
+  signal?: AbortSignal;
+  onUpdate?: (u: LiveUpdate) => void;
+}
+
+/** Stream one completion and profile it. */
+export async function runOnce(opts: RunOptions, run = 1): Promise<RunResult> {
+  const clock = opts.clock ?? realClock;
+  const runs = opts.runs ?? 1;
+  const profiler = new StreamProfiler(clock);
+  const usage: Usage = {};
+  let text = '';
+  let ttftMs: number | undefined;
+  const startedAt = new Date().toISOString();
+
+  profiler.begin();
+  for await (const ev of opts.provider.stream(
+    { model: opts.model, prompt: opts.suite.prompt, system: opts.suite.system, maxTokens: opts.maxTokens ?? opts.suite.maxTokens },
+    opts.signal,
+  )) {
+    if (ev.type === 'usage') {
+      usage.inputTokens = ev.inputTokens ?? usage.inputTokens;
+      usage.outputTokens = ev.outputTokens ?? usage.outputTokens;
+      continue;
+    }
+    text += ev.text;
+    const point = profiler.onChunk(ev.text);
+    if (!point) continue;
+    ttftMs ??= point.t;
+    opts.onUpdate?.({ run, runs, elapsedMs: point.t, outputTokens: point.tokens, liveTps: profiler.liveTps(), ttftMs, point, done: false });
+  }
+
+  const pricing = opts.pricing ?? lookupPricing(opts.provider.id, opts.model);
+  const { metrics, timeline } = profiler.finish(usage, pricing);
+  opts.onUpdate?.({ run, runs, elapsedMs: metrics.totalMs, outputTokens: metrics.outputTokens, liveTps: metrics.decodeTps, ttftMs: metrics.ttftMs, done: true });
+  return { provider: opts.provider.id, model: opts.model, suite: opts.suite.id, startedAt, metrics, timeline, text };
+}
+
+/** Run a target `runs` times sequentially and average the results. */
+export async function runBenchmark(opts: RunOptions): Promise<BenchmarkResult> {
+  const runs = Math.max(1, Math.floor(opts.runs ?? 1));
+  const results: RunResult[] = [];
+  for (let i = 1; i <= runs; i++) {
+    opts.signal?.throwIfAborted();
+    results.push(await runOnce({ ...opts, runs }, i));
+  }
+  return aggregateRuns(results);
+}
