@@ -68,7 +68,7 @@ export function mockProvider(opts: MockOptions = {}): Provider {
           if (profile.stallChance && rand() < profile.stallChance) gap += profile.stallMs ?? 0;
           await clock.sleep(gap, signal);
         }
-        yield { type: 'text', text: WORDS[i % WORDS.length] };
+        yield { type: 'text', text: WORDS[i % WORDS.length], tokens: 1 };
       }
       yield { type: 'usage', inputTokens: estimateTokens(req.prompt), outputTokens: n };
     },

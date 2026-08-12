@@ -6,7 +6,8 @@ export interface ChatRequest {
 }
 
 export type StreamEvent =
-  | { type: 'text'; text: string }
+  /** tokens: exact count for this delta when the provider knows it; otherwise estimated from text. */
+  | { type: 'text'; text: string; tokens?: number }
   | { type: 'usage'; inputTokens?: number; outputTokens?: number };
 
 export interface Provider {

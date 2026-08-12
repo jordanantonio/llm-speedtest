@@ -53,7 +53,7 @@ export async function runOnce(opts: RunOptions, run = 1): Promise<RunResult> {
       continue;
     }
     text += ev.text;
-    const point = profiler.onChunk(ev.text);
+    const point = profiler.onChunk(ev.text, ev.tokens);
     if (!point) continue;
     ttftMs ??= point.t;
     opts.onUpdate?.({ run, runs, elapsedMs: point.t, outputTokens: point.tokens, liveTps: profiler.liveTps(), ttftMs, point, done: false });

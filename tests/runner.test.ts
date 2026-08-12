@@ -57,3 +57,21 @@ describe('runBenchmark', () => {
     await expect(runBenchmark({ provider: mockProvider({ clock: new VirtualClock() }), model: 'fast', suite: getSuite('short'), signal: ac.signal })).rejects.toThrow('cancelled');
   });
 });
+
+describe('per-chunk token counts', () => {
+  it('uses exact counts from the provider so uniform streams show zero jitter', async () => {
+    const clock = new VirtualClock();
+    const provider: Provider = {
+      id: 'demo',
+      async *stream() {
+        for (const w of [' a', ' considerably', ' longer', ' word']) {
+          await clock.sleep(10);
+          yield { type: 'text', text: w, tokens: 1 };
+        }
+      },
+    };
+    const r = await runBenchmark({ provider, model: 'x', suite: customSuite('hi'), clock });
+    expect(r.metrics.outputTokens).toBe(4);
+    expect(r.metrics.jitterMs).toBe(0);
+  });
+});
