@@ -26,3 +26,17 @@ describe('gauge math', () => {
     expect(ticks(200)).toEqual([0, 10, 20, 50, 100, 150, 200]);
   });
 });
+
+describe('ui number formatting', async () => {
+  const { fmtCost, fmtMs, fmtTps } = await import('../src/ui/lib/format.ts');
+  it('formats ms, tok/s and cost compactly', () => {
+    expect(fmtMs(182.4)).toBe('182 ms');
+    expect(fmtMs(12345)).toBe('12.3 s');
+    expect(fmtMs(undefined)).toBe('—');
+    expect(fmtTps(139.7)).toBe('140');
+    expect(fmtTps(42.26)).toBe('42.3');
+    expect(fmtCost(0)).toBe('free');
+    expect(fmtCost(0.00123)).toBe('$0.00123');
+    expect(fmtCost(0.5)).toBe('$0.500');
+  });
+});
