@@ -1,7 +1,71 @@
+import { useCallback, useEffect, useState } from 'react';
+import type { BenchmarkResult } from '../engine/types.ts';
+import { SettingsDrawer } from './components/SettingsDrawer.tsx';
+import { SpeedtestView } from './components/SpeedtestView.tsx';
+import { addToHistory, loadHistory, saveHistory, type HistoryEntry } from './lib/history.ts';
+import { loadSettings, saveSettings, type Settings } from './lib/settings.ts';
+
+type Tab = 'speedtest' | 'race' | 'history';
+
+const TABS: { id: Tab; label: string }[] = [
+  { id: 'speedtest', label: 'Speedtest' },
+  { id: 'race', label: 'Race' },
+  { id: 'history', label: 'History' },
+];
+
 export function App() {
+  const [tab, setTab] = useState<Tab>('speedtest');
+  const [settings, setSettings] = useState<Settings>(() => loadSettings());
+  const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory());
+  const [drawer, setDrawer] = useState(false);
+
+  useEffect(() => void saveSettings(settings), [settings]);
+  useEffect(() => void saveHistory(history), [history]);
+
+  const record = useCallback((r: BenchmarkResult) => setHistory((h) => addToHistory(h, r)), []);
+  const closeDrawer = useCallback(() => setDrawer(false), []);
+
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="text-xl font-bold tracking-[0.2em] text-accent">LLM SPEEDTEST</h1>
-    </main>
+    <div className="mx-auto flex min-h-screen max-w-5xl flex-col px-4">
+      <header className="flex items-center justify-between py-5">
+        <a href="./" className="flex items-center gap-2">
+          <img src="favicon.svg" alt="" className="size-7" />
+          <span className="text-sm font-bold tracking-[0.25em] text-white">
+            LLM <span className="text-accent">SPEEDTEST</span>
+          </span>
+        </a>
+        <nav className="flex gap-1 rounded-full border border-ink-700 bg-ink-900 p-1 text-sm" aria-label="Views">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setTab(t.id)}
+              aria-current={tab === t.id ? 'page' : undefined}
+              className={`rounded-full px-4 py-1.5 transition ${tab === t.id ? 'bg-accent font-semibold text-ink-950' : 'text-slate-400 hover:text-white'}`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </nav>
+        <button type="button" onClick={() => setDrawer(true)} className="rounded-full border border-ink-700 px-4 py-1.5 text-sm text-slate-300 hover:border-accent hover:text-white">
+          Settings
+        </button>
+      </header>
+
+      <main className="flex-1 pb-12">
+        {tab === 'speedtest' && <SpeedtestView settings={settings} onComplete={record} onOpenSettings={() => setDrawer(true)} />}
+        {tab === 'race' && <p className="py-20 text-center text-slate-500">Race mode is coming next.</p>}
+        {tab === 'history' && <p className="py-20 text-center text-slate-500">{history.length} saved runs.</p>}
+      </main>
+
+      <footer className="border-t border-ink-800 py-6 text-center text-xs text-slate-500">
+        Runs in your browser. Keys never leave it except to call the provider you pick.{' '}
+        <a className="underline underline-offset-2 hover:text-slate-300" href="https://github.com/jordanantonio/llm-speedtest">
+          Source &amp; CLI on GitHub
+        </a>
+      </footer>
+
+      <SettingsDrawer open={drawer} onClose={closeDrawer} settings={settings} onChange={setSettings} />
+    </div>
   );
 }
