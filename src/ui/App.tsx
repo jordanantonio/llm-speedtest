@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { BenchmarkResult } from '../engine/types.ts';
+import { HistoryView } from './components/HistoryView.tsx';
 import { RaceView } from './components/RaceView.tsx';
 import { SettingsDrawer } from './components/SettingsDrawer.tsx';
 import { SpeedtestView } from './components/SpeedtestView.tsx';
@@ -56,7 +57,7 @@ export function App() {
       <main className="flex-1 pb-12">
         {tab === 'speedtest' && <SpeedtestView settings={settings} onComplete={record} onOpenSettings={() => setDrawer(true)} />}
         {tab === 'race' && <RaceView settings={settings} onSettings={setSettings} onComplete={record} />}
-        {tab === 'history' && <p className="py-20 text-center text-slate-500">{history.length} saved runs.</p>}
+        {tab === 'history' && <HistoryView history={history} onChange={setHistory} />}
       </main>
 
       <footer className="border-t border-ink-800 py-6 text-center text-xs text-slate-500">
