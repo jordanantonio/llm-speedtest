@@ -1,9 +1,31 @@
 {
   "name": "llm-speedtest",
   "version": "0.1.0",
-  "description": "Speedtest.net for LLM inference — benchmark TTFT, tokens/sec, jitter, and latency across providers",
+  "description": "Speedtest.net for LLM inference \u2014 benchmark TTFT, tokens/sec, jitter, and latency across providers",
   "type": "module",
   "license": "MIT",
+  "author": "Jordan Antonio",
+  "homepage": "https://github.com/jordanantonio/llm-speedtest#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jordanantonio/llm-speedtest.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jordanantonio/llm-speedtest/issues"
+  },
+  "keywords": [
+    "llm",
+    "benchmark",
+    "speedtest",
+    "ttft",
+    "tokens-per-second",
+    "latency",
+    "openai",
+    "anthropic",
+    "gemini",
+    "ollama",
+    "cli"
+  ],
   "bin": {
     "llm-speedtest": "dist/cli/cli/index.js"
   },
