@@ -29,7 +29,16 @@ export interface RunOptions {
   pricing?: Pricing;
   clock?: Clock;
   signal?: AbortSignal;
+  /** Abort a single request that takes longer than this, ms. */
+  timeoutMs?: number;
   onUpdate?: (u: LiveUpdate) => void;
+}
+
+export class TimeoutError extends Error {
+  constructor(ms: number) {
+    super(`Request timed out after ${ms} ms`);
+    this.name = 'TimeoutError';
+  }
 }
 
 /** Stream one completion and profile it. */
@@ -42,21 +51,30 @@ export async function runOnce(opts: RunOptions, run = 1): Promise<RunResult> {
   let ttftMs: number | undefined;
   const startedAt = new Date().toISOString();
 
+  const timeout = opts.timeoutMs ? AbortSignal.timeout(opts.timeoutMs) : undefined;
+  const signal = timeout && opts.signal ? AbortSignal.any([opts.signal, timeout]) : (timeout ?? opts.signal);
+
   profiler.begin();
-  for await (const ev of opts.provider.stream(
-    { model: opts.model, prompt: opts.suite.prompt, system: opts.suite.system, maxTokens: opts.maxTokens ?? opts.suite.maxTokens },
-    opts.signal,
-  )) {
-    if (ev.type === 'usage') {
-      usage.inputTokens = ev.inputTokens ?? usage.inputTokens;
-      usage.outputTokens = ev.outputTokens ?? usage.outputTokens;
-      continue;
+  try {
+    for await (const ev of opts.provider.stream(
+      { model: opts.model, prompt: opts.suite.prompt, system: opts.suite.system, maxTokens: opts.maxTokens ?? opts.suite.maxTokens },
+      signal,
+    )) {
+      if (ev.type === 'usage') {
+        usage.inputTokens = ev.inputTokens ?? usage.inputTokens;
+        usage.outputTokens = ev.outputTokens ?? usage.outputTokens;
+        continue;
+      }
+      text += ev.text;
+      const point = profiler.onChunk(ev.text, ev.tokens);
+      if (!point) continue;
+      ttftMs ??= point.t;
+      opts.onUpdate?.({ run, runs, elapsedMs: point.t, outputTokens: point.tokens, liveTps: profiler.liveTps(), ttftMs, point, done: false });
     }
-    text += ev.text;
-    const point = profiler.onChunk(ev.text, ev.tokens);
-    if (!point) continue;
-    ttftMs ??= point.t;
-    opts.onUpdate?.({ run, runs, elapsedMs: point.t, outputTokens: point.tokens, liveTps: profiler.liveTps(), ttftMs, point, done: false });
+  } catch (err) {
+    // Only translate our own timeout; user cancellation keeps its original reason.
+    if (timeout?.aborted && !opts.signal?.aborted) throw new TimeoutError(opts.timeoutMs!);
+    throw err;
   }
 
   const pricing = opts.pricing ?? lookupPricing(opts.provider.id, opts.model);

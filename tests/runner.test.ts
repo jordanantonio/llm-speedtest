@@ -75,3 +75,23 @@ describe('per-chunk token counts', () => {
     expect(r.metrics.jitterMs).toBe(0);
   });
 });
+
+describe('timeouts', () => {
+  const hanging: Provider = {
+    id: 'demo',
+    async *stream(_req, signal) {
+      yield { type: 'text', text: 'first' };
+      await new Promise((_, reject) => signal?.addEventListener('abort', () => reject(signal.reason), { once: true }));
+    },
+  };
+
+  it('aborts a stalled stream with a clear error', async () => {
+    await expect(runBenchmark({ provider: hanging, model: 'x', suite: customSuite('hi'), timeoutMs: 30 })).rejects.toThrow('Request timed out after 30 ms');
+  });
+
+  it('keeps the user cancellation reason', async () => {
+    const ac = new AbortController();
+    setTimeout(() => ac.abort(new Error('user stop')), 10);
+    await expect(runBenchmark({ provider: hanging, model: 'x', suite: customSuite('hi'), timeoutMs: 5000, signal: ac.signal })).rejects.toThrow('user stop');
+  });
+});
