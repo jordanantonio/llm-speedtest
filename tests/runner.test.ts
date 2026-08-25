@@ -95,3 +95,16 @@ describe('timeouts', () => {
     await expect(runBenchmark({ provider: hanging, model: 'x', suite: customSuite('hi'), timeoutMs: 5000, signal: ac.signal })).rejects.toThrow('user stop');
   });
 });
+
+describe('warmup', () => {
+  it('runs unmeasured warmups first and reports them as run 0', async () => {
+    const clock = new VirtualClock();
+    const runs: number[] = [];
+    const r = await runBenchmark({
+      provider: mockProvider({ clock, seed: 1 }), model: 'fast', suite: getSuite('short'), maxTokens: 5, runs: 2, warmup: 2, clock,
+      onUpdate: (u) => u.done && runs.push(u.run),
+    });
+    expect(runs).toEqual([0, 0, 1, 2]);
+    expect(r.runs).toBe(2);
+  });
+});

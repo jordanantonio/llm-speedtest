@@ -23,3 +23,11 @@ describe('progress', () => {
     expect(done).toContain('████████████████');
   });
 });
+
+describe('warmup progress', () => {
+  it('labels warmup runs', () => {
+    const line = progressLine('demo:fast', { run: 0, runs: 3, elapsedMs: 1, outputTokens: 1, liveTps: 1, done: true }, 10, 0, c);
+    expect(line).toContain('warmup');
+    expect(line.startsWith('✓')).toBe(false);
+  });
+});

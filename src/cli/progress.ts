@@ -12,8 +12,8 @@ export function bar(fraction: number, width = 16): string {
 export function progressLine(label: string, u: LiveUpdate | undefined, maxTokens: number, frame: number, c: Palette, labelWidth = label.length): string {
   const name = pad(c.cyan(label), labelWidth);
   if (!u) return `${c.dim(FRAMES[frame % FRAMES.length])} ${name}  ${c.dim('waiting for first token…')}`;
-  const icon = u.done && u.run === u.runs ? c.green('✓') : c.magenta(FRAMES[frame % FRAMES.length]);
-  const runs = u.runs > 1 ? c.dim(`run ${u.run}/${u.runs}  `) : '';
+  const icon = u.done && u.run === u.runs && u.run > 0 ? c.green('✓') : c.magenta(FRAMES[frame % FRAMES.length]);
+  const runs = u.run === 0 ? c.yellow('warmup  ') : u.runs > 1 ? c.dim(`run ${u.run}/${u.runs}  `) : '';
   const tps = `${u.liveTps.toFixed(1).padStart(6)} tok/s`;
   const ttft = u.ttftMs !== undefined ? c.dim(`  TTFT ${Math.round(u.ttftMs)}ms`) : '';
   return `${icon} ${name}  ${runs}${c.cyan(bar(u.done ? 1 : u.outputTokens / maxTokens))} ${String(u.outputTokens).padStart(4)} tok  ${c.bold(tps)}${ttft}`;

@@ -7,6 +7,7 @@ import { StreamProfiler, type Pricing, type Usage } from './profiler.ts';
 import type { BenchmarkResult, RunResult, TimelinePoint } from './types.ts';
 
 export interface LiveUpdate {
+  /** 1-based run number; 0 while warming up. */
   run: number;
   runs: number;
   /** Ms since this run started. */
@@ -24,6 +25,8 @@ export interface RunOptions {
   model: string;
   suite: PromptSuite;
   runs?: number;
+  /** Unmeasured runs first, to warm caches, connections and cold-started servers. */
+  warmup?: number;
   /** Overrides the suite's maxTokens. */
   maxTokens?: number;
   pricing?: Pricing;
@@ -86,6 +89,10 @@ export async function runOnce(opts: RunOptions, run = 1): Promise<RunResult> {
 /** Run a target `runs` times sequentially and average the results. */
 export async function runBenchmark(opts: RunOptions): Promise<BenchmarkResult> {
   const runs = Math.max(1, Math.floor(opts.runs ?? 1));
+  for (let i = 0; i < (opts.warmup ?? 0); i++) {
+    opts.signal?.throwIfAborted();
+    await runOnce({ ...opts, runs }, 0);
+  }
   const results: RunResult[] = [];
   for (let i = 1; i <= runs; i++) {
     opts.signal?.throwIfAborted();
