@@ -25,6 +25,7 @@ export async function raceCommand(o: CliOptions, io: IO): Promise<number> {
       pricing: override,
       clock: io.clock,
       signal: io.signal,
+      timeoutMs: o.timeoutMs,
       onUpdate: (label, u) => progress.update(label, u),
     });
   } finally {

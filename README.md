@@ -55,6 +55,7 @@ llm-speedtest race --demo --markdown >> BENCHMARKS.md
 | `--prompt` | Benchmark your own prompt instead of a suite |
 | `-n, --runs` | Repeat and average (shows ± spread) |
 | `--max-tokens` | Cap output tokens |
+| `--timeout` | Abort a request after this many seconds (default 120) |
 | `--base-url` | Override the endpoint (`custom`, `vllm`, `lmstudio`, `ollama`) |
 | `--price-in`, `--price-out` | USD per 1M tokens, overriding the built-in price table |
 | `--json`, `--markdown` | Print a report to stdout instead of the summary |

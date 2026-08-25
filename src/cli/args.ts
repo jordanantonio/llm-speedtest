@@ -11,6 +11,8 @@ export interface CliOptions {
   prompt?: string;
   runs: number;
   maxTokens?: number;
+  /** Per-request timeout, ms. */
+  timeoutMs: number;
   baseUrl?: string;
   apiKey?: string;
   seed?: number;
@@ -54,6 +56,7 @@ export function parseCli(argv: string[]): CliOptions {
       prompt: { type: 'string' },
       runs: { type: 'string', short: 'n' },
       'max-tokens': { type: 'string' },
+      timeout: { type: 'string' },
       'base-url': { type: 'string' },
       'api-key': { type: 'string' },
       seed: { type: 'string' },
@@ -95,6 +98,7 @@ export function parseCli(argv: string[]): CliOptions {
     prompt: values.prompt,
     runs: int('runs', values.runs, 1) ?? 1,
     maxTokens: int('max-tokens', values['max-tokens'], 1),
+    timeoutMs: (int('timeout', values.timeout, 1) ?? 120) * 1000,
     baseUrl: values['base-url'],
     apiKey: values['api-key'],
     seed: int('seed', values.seed, 0),
