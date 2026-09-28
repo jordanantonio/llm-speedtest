@@ -22,6 +22,7 @@ export async function raceCommand(o: CliOptions, io: IO): Promise<number> {
       suite,
       runs: o.runs,
       warmup: o.warmup,
+      concurrency: o.concurrency,
       maxTokens,
       pricing: override,
       clock: io.clock,

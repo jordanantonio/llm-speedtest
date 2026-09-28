@@ -11,6 +11,7 @@ export interface CliOptions {
   prompt?: string;
   runs: number;
   warmup: number;
+  concurrency: number;
   maxTokens?: number;
   /** Per-request timeout, ms. */
   timeoutMs: number;
@@ -57,6 +58,7 @@ export function parseCli(argv: string[]): CliOptions {
       prompt: { type: 'string' },
       runs: { type: 'string', short: 'n' },
       warmup: { type: 'string' },
+      concurrency: { type: 'string', short: 'c' },
       'max-tokens': { type: 'string' },
       timeout: { type: 'string' },
       'base-url': { type: 'string' },
@@ -100,6 +102,7 @@ export function parseCli(argv: string[]): CliOptions {
     prompt: values.prompt,
     runs: int('runs', values.runs, 1) ?? 1,
     warmup: int('warmup', values.warmup, 0) ?? 0,
+    concurrency: int('concurrency', values.concurrency, 1) ?? 1,
     maxTokens: int('max-tokens', values['max-tokens'], 1),
     timeoutMs: (int('timeout', values.timeout, 1) ?? 120) * 1000,
     baseUrl: values['base-url'],

@@ -28,6 +28,7 @@ Options
       --prompt <text>     benchmark a custom prompt instead of a suite
   -n, --runs <n>          repeat and average                   (default: 1)
       --warmup <n>        unmeasured runs first                (default: 0)
+  -c, --concurrency <n>   requests in flight at once           (default: 1)
       --max-tokens <n>    cap output tokens
       --timeout <sec>     abort a request after this long      (default: 120)
       --base-url <url>    override endpoint (custom, vllm, lmstudio, ollama)
