@@ -31,6 +31,7 @@ describe('parseCli', () => {
 
   it('validates numbers, formats and commands', () => {
     expect(parseCli(['run']).timeoutMs).toBe(120_000);
+    expect(parseCli(['run', '--warmup', '2']).warmup).toBe(2);
     expect(parseCli(['run', '--timeout', '5']).timeoutMs).toBe(5000);
     expect(() => parseCli(['run', '--timeout', '0'])).toThrow(/--timeout/);
     expect(() => parseCli(['run', '--runs', '0'])).toThrow(/--runs/);

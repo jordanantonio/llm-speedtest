@@ -54,6 +54,7 @@ llm-speedtest race --demo --markdown >> BENCHMARKS.md
 | `-s, --suite` | `short`, `medium`, `long`, `json` (default `short`) |
 | `--prompt` | Benchmark your own prompt instead of a suite |
 | `-n, --runs` | Repeat and average (shows ± spread) |
+| `--warmup` | Unmeasured runs first, to warm connections and cold-started servers |
 | `--max-tokens` | Cap output tokens |
 | `--timeout` | Abort a request after this many seconds (default 120) |
 | `--base-url` | Override the endpoint (`custom`, `vllm`, `lmstudio`, `ollama`) |

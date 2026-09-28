@@ -21,6 +21,7 @@ export async function runCommand(o: CliOptions, io: IO): Promise<number> {
       model,
       suite,
       runs: o.runs,
+      warmup: o.warmup,
       maxTokens,
       pricing: resolvePricing(o, o.provider, model),
       clock: io.clock,

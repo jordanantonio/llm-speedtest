@@ -27,8 +27,9 @@ Options
   -s, --suite <id>        short, medium, long, json            (default: short)
       --prompt <text>     benchmark a custom prompt instead of a suite
   -n, --runs <n>          repeat and average                   (default: 1)
+      --warmup <n>        unmeasured runs first                (default: 0)
       --max-tokens <n>    cap output tokens
-      --timeout <sec>     abort a request after this long        (default: 120)
+      --timeout <sec>     abort a request after this long      (default: 120)
       --base-url <url>    override endpoint (custom, vllm, lmstudio, ollama)
       --api-key <key>     instead of the provider's env var
       --price-in <usd>    USD per 1M input tokens, overrides built-in pricing

@@ -21,6 +21,7 @@ export async function raceCommand(o: CliOptions, io: IO): Promise<number> {
     entries = await runRace(targets, {
       suite,
       runs: o.runs,
+      warmup: o.warmup,
       maxTokens,
       pricing: override,
       clock: io.clock,
