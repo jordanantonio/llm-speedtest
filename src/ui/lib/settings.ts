@@ -7,6 +7,9 @@ export interface Settings {
   suite: string;
   customPrompt: string;
   runs: number;
+  warmup: number;
+  concurrency: number;
+  timeoutSec: number;
   /** Empty means the suite default. */
   maxTokens?: number;
   /** BYOK keys by provider id. Kept in this browser's localStorage only. */
@@ -24,6 +27,9 @@ export const DEFAULT_SETTINGS: Settings = {
   suite: 'short',
   customPrompt: '',
   runs: 1,
+  warmup: 0,
+  concurrency: 1,
+  timeoutSec: 120,
   keys: {},
   baseUrls: {},
   raceTargets: ['demo:fast', 'demo:medium', 'demo:jittery'],
@@ -37,7 +43,14 @@ export function loadSettings(kv?: KV): Settings {
   } catch {
     return { ...s, provider: DEFAULT_SETTINGS.provider, model: DEFAULT_SETTINGS.model };
   }
-  return { ...s, runs: Math.min(10, Math.max(1, Math.floor(s.runs) || 1)) };
+  const clamp = (v: number, lo: number, hi: number, d: number) => Math.min(hi, Math.max(lo, Math.floor(v) || d));
+  return {
+    ...s,
+    runs: clamp(s.runs, 1, 10, 1),
+    warmup: clamp(s.warmup, 0, 5, 0),
+    concurrency: clamp(s.concurrency, 1, 10, 1),
+    timeoutSec: clamp(s.timeoutSec, 5, 600, 120),
+  };
 }
 
 export function saveSettings(s: Settings, kv?: KV): boolean {

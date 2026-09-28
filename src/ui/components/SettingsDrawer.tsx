@@ -107,6 +107,18 @@ export function SettingsDrawer({ open, onClose, settings: s, onChange }: Props) 
                 onChange={(e) => set({ maxTokens: e.target.value ? Math.max(1, Number(e.target.value)) : undefined })}
               />
             </label>
+            <label className="block space-y-1">
+              <span className="text-sm text-slate-300">Warmup runs</span>
+              <input type="number" min={0} max={5} className={input} value={s.warmup} onChange={(e) => set({ warmup: Math.min(5, Math.max(0, Number(e.target.value) || 0)) })} />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-sm text-slate-300">Concurrency</span>
+              <input type="number" min={1} max={10} className={input} value={s.concurrency} onChange={(e) => set({ concurrency: Math.min(10, Math.max(1, Number(e.target.value) || 1)) })} />
+            </label>
+            <label className="col-span-2 block space-y-1">
+              <span className="text-sm text-slate-300">Request timeout (seconds)</span>
+              <input type="number" min={5} max={600} className={input} value={s.timeoutSec} onChange={(e) => set({ timeoutSec: Math.min(600, Math.max(5, Number(e.target.value) || 120)) })} />
+            </label>
           </div>
         </section>
 

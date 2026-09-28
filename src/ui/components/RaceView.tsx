@@ -53,6 +53,9 @@ export function RaceView({ settings, onSettings, onComplete }: Props) {
       {
         suite,
         runs: settings.runs,
+        warmup: settings.warmup,
+        concurrency: settings.concurrency,
+        timeoutMs: settings.timeoutSec * 1000,
         maxTokens,
         signal: ac.signal,
         onUpdate: (label, u) => {

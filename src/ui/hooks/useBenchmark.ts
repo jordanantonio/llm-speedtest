@@ -59,6 +59,9 @@ export function useBenchmark(onComplete: (r: BenchmarkResult) => void) {
           model: settings.model,
           suite,
           runs: settings.runs,
+          warmup: settings.warmup,
+          concurrency: settings.concurrency,
+          timeoutMs: settings.timeoutSec * 1000,
           maxTokens: settings.maxTokens ?? suite.maxTokens,
           signal: ac.signal,
           onUpdate: (u) => {

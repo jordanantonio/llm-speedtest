@@ -23,6 +23,8 @@ describe('settings', () => {
     expect(loadSettings(kv)).toEqual(DEFAULT_SETTINGS);
     saveSettings({ ...DEFAULT_SETTINGS, provider: 'openai', model: 'gpt-4o', runs: 99, keys: { openai: 'sk' } }, kv);
     expect(loadSettings(kv)).toMatchObject({ provider: 'openai', runs: 10, keys: { openai: 'sk' } });
+    kv.setItem(SETTINGS_KEY, JSON.stringify({ concurrency: 0, warmup: 99, timeoutSec: 1 }));
+    expect(loadSettings(kv)).toMatchObject({ concurrency: 1, warmup: 5, timeoutSec: 5 });
     kv.setItem(SETTINGS_KEY, JSON.stringify({ provider: 'gone' }));
     expect(loadSettings(kv).provider).toBe('demo');
   });
