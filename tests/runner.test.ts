@@ -108,3 +108,20 @@ describe('warmup', () => {
     expect(r.runs).toBe(2);
   });
 });
+
+describe('concurrency', () => {
+  it('sends runs in parallel waves', async () => {
+    const elapsed = async (concurrency: number) => {
+      const clock = new VirtualClock();
+      const r = await runBenchmark({ provider: mockProvider({ clock, seed: 9 }), model: 'medium', suite: getSuite('short'), maxTokens: 20, runs: 4, concurrency, clock });
+      expect(r.runs).toBe(4);
+      return clock.now();
+    };
+    const serial = await elapsed(1);
+    const parallel = await elapsed(4);
+    const waves = await elapsed(2);
+    expect(parallel).toBeLessThan(serial / 3);
+    expect(waves).toBeGreaterThan(parallel);
+    expect(waves).toBeLessThan(serial);
+  });
+});

@@ -27,6 +27,8 @@ export interface RunOptions {
   runs?: number;
   /** Unmeasured runs first, to warm caches, connections and cold-started servers. */
   warmup?: number;
+  /** Requests in flight at once; runs are sent in waves of this size to measure under load. */
+  concurrency?: number;
   /** Overrides the suite's maxTokens. */
   maxTokens?: number;
   pricing?: Pricing;
@@ -86,17 +88,20 @@ export async function runOnce(opts: RunOptions, run = 1): Promise<RunResult> {
   return { provider: opts.provider.id, model: opts.model, suite: opts.suite.id, startedAt, metrics, timeline, text };
 }
 
-/** Run a target `runs` times sequentially and average the results. */
+/** Run a target `runs` times (in waves of `concurrency`) and average the results. */
 export async function runBenchmark(opts: RunOptions): Promise<BenchmarkResult> {
   const runs = Math.max(1, Math.floor(opts.runs ?? 1));
   for (let i = 0; i < (opts.warmup ?? 0); i++) {
     opts.signal?.throwIfAborted();
     await runOnce({ ...opts, runs }, 0);
   }
+  const wave = Math.max(1, Math.min(Math.floor(opts.concurrency ?? 1), runs));
   const results: RunResult[] = [];
-  for (let i = 1; i <= runs; i++) {
+  for (let i = 1; i <= runs; i += wave) {
     opts.signal?.throwIfAborted();
-    results.push(await runOnce({ ...opts, runs }, i));
+    const batch: Promise<RunResult>[] = [];
+    for (let j = i; j < i + wave && j <= runs; j++) batch.push(runOnce({ ...opts, runs }, j));
+    results.push(...(await Promise.all(batch)));
   }
   return aggregateRuns(results);
 }
