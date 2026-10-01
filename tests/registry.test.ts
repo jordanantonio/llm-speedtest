@@ -22,6 +22,9 @@ describe('registry', () => {
     const { impl, calls } = fakeFetch(['data: [DONE]\n\n']);
     for await (const _ of createProvider('groq', { apiKey: 'k', fetch: impl }).stream({ model: 'm', prompt: 'p', maxTokens: 1 })) void _;
     expect(calls[0].url).toBe('https://api.groq.com/openai/v1/chat/completions');
+    const ds = fakeFetch(['data: [DONE]\n\n']);
+    for await (const _ of createProvider('deepseek', { apiKey: 'k', fetch: ds.impl }).stream({ model: 'deepseek-chat', prompt: 'p', maxTokens: 1 })) void _;
+    expect(ds.calls[0].url).toBe('https://api.deepseek.com/v1/chat/completions');
   });
 
   it('requires a base URL for custom endpoints', () => {

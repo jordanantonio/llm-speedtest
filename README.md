@@ -1,6 +1,6 @@
 # LLM Speedtest
 
-**Speedtest.net for LLM inference.** Hit GO and watch tokens stream in on a live speedometer, then get the numbers that matter: time to first token, decode speed, inter-token latency percentiles, jitter, total latency and cost. Works with OpenAI, Anthropic, Gemini, OpenRouter, Groq, Together, Fireworks, vLLM, LM Studio, Ollama and any OpenAI-compatible endpoint.
+**Speedtest.net for LLM inference.** Hit GO and watch tokens stream in on a live speedometer, then get the numbers that matter: time to first token, decode speed, inter-token latency percentiles, jitter, total latency and cost. Works with OpenAI, Anthropic, Gemini, OpenRouter, Groq, Together, Fireworks, Mistral, DeepSeek, xAI, vLLM, LM Studio, Ollama and any OpenAI-compatible endpoint.
 
 It ships as two things that share one benchmark engine:
 
@@ -48,7 +48,7 @@ llm-speedtest race --demo --markdown >> BENCHMARKS.md
 
 | Option | Description |
 | --- | --- |
-| `-p, --provider` | `demo`, `openai`, `anthropic`, `gemini`, `openrouter`, `groq`, `together`, `fireworks`, `vllm`, `lmstudio`, `ollama`, `custom` |
+| `-p, --provider` | `demo`, `openai`, `anthropic`, `gemini`, `openrouter`, `groq`, `together`, `fireworks`, `mistral`, `deepseek`, `xai`, `vllm`, `lmstudio`, `ollama`, `custom` |
 | `-m, --model` | Model name. For `demo`: `fast`, `medium`, `slow`, `jittery` |
 | `-t, --targets` | 2–4 comma-separated `provider:model` pairs (race). Only the first colon splits, so `ollama:llama3.2:3b` works |
 | `-s, --suite` | `short`, `medium`, `long`, `json` (default `short`) |
@@ -65,7 +65,7 @@ llm-speedtest race --demo --markdown >> BENCHMARKS.md
 | `--seed` | Seed for the demo simulator |
 | `--no-color` | Plain output (`NO_COLOR` is honored too) |
 
-API keys come from `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `GROQ_API_KEY`, `TOGETHER_API_KEY`, `FIREWORKS_API_KEY` and `CUSTOM_API_KEY`. Ollama honors `OLLAMA_HOST`. Run `llm-speedtest providers` and `llm-speedtest suites` to list what's available.
+API keys come from `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `GROQ_API_KEY`, `TOGETHER_API_KEY`, `FIREWORKS_API_KEY`, `MISTRAL_API_KEY`, `DEEPSEEK_API_KEY`, `XAI_API_KEY` and `CUSTOM_API_KEY`. Ollama honors `OLLAMA_HOST`. Run `llm-speedtest providers` and `llm-speedtest suites` to list what's available.
 
 Exit codes: `0` success, `1` the run failed (or every racer failed), `2` usage error.
 

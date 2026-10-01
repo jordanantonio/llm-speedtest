@@ -21,7 +21,7 @@ Usage
 
 Options
   -p, --provider <id>     demo, openai, anthropic, gemini, openrouter, groq, together,
-                          fireworks, vllm, lmstudio, ollama, custom
+                          fireworks, mistral, deepseek, xai, vllm, lmstudio, ollama, custom
   -m, --model <name>      model name (demo: fast, medium, slow, jittery)
   -t, --targets <list>    2–4 comma-separated provider:model pairs (race)
   -s, --suite <id>        short, medium, long, json            (default: short)
@@ -43,7 +43,8 @@ Options
   -h, --help / -v, --version
 
 API keys are read from OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY,
-GROQ_API_KEY, TOGETHER_API_KEY, FIREWORKS_API_KEY, CUSTOM_API_KEY. Ollama honors OLLAMA_HOST.
+GROQ_API_KEY, TOGETHER_API_KEY, FIREWORKS_API_KEY, MISTRAL_API_KEY, DEEPSEEK_API_KEY,
+XAI_API_KEY, CUSTOM_API_KEY. Ollama honors OLLAMA_HOST.
 `;
 
 export async function main(argv: string[], io: IO): Promise<number> {
