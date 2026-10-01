@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { renderBadge } from '../../badge/badge.ts';
 import type { BenchmarkResult } from '../../engine/types.ts';
 import { downloadText, stamp } from '../lib/download.ts';
+import { encodePermalink } from '../lib/permalink.ts';
 
 interface Props {
   results: BenchmarkResult[];
@@ -10,13 +11,14 @@ interface Props {
 /** Preview + download of the SVG result card (same renderer as `llm-speedtest badge`). */
 export function ShareCard({ results }: Props) {
   const svg = useMemo(() => (results.length ? renderBadge(results) : ''), [results]);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'svg' | 'link' | null>(null);
   if (!svg) return null;
 
-  const copy = async () => {
-    await navigator.clipboard.writeText(svg);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+  const copy = async (what: 'svg' | 'link') => {
+    const text = what === 'svg' ? svg : location.href.split('#')[0] + encodePermalink(results[0]);
+    await navigator.clipboard.writeText(text);
+    setCopied(what);
+    setTimeout(() => setCopied(null), 1500);
   };
 
   return (
@@ -30,9 +32,14 @@ export function ShareCard({ results }: Props) {
         <button type="button" onClick={() => downloadText(`speedtest-badge-${stamp()}.svg`, svg, 'image/svg+xml')} className="rounded-full bg-accent px-4 py-1.5 font-semibold text-ink-950 hover:brightness-110">
           Download SVG
         </button>
-        <button type="button" onClick={copy} className="rounded-full border border-ink-700 px-4 py-1.5 text-slate-300 hover:border-accent">
-          {copied ? 'Copied!' : 'Copy SVG'}
+        <button type="button" onClick={() => copy('svg')} className="rounded-full border border-ink-700 px-4 py-1.5 text-slate-300 hover:border-accent">
+          {copied === 'svg' ? 'Copied!' : 'Copy SVG'}
         </button>
+        {results.length === 1 && (
+          <button type="button" onClick={() => copy('link')} className="rounded-full border border-ink-700 px-4 py-1.5 text-slate-300 hover:border-accent">
+            {copied === 'link' ? 'Link copied!' : 'Copy link'}
+          </button>
+        )}
       </div>
     </section>
   );

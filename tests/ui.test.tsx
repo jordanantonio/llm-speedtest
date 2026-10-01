@@ -45,3 +45,13 @@ describe('ui components render', () => {
     expect(html).toContain('>GO<');
   });
 });
+
+describe('shared result', () => {
+  it('renders a permalinked result with its share card', async () => {
+    const { SharedResult } = await import('../src/ui/components/SharedResult.tsx');
+    const html = renderToStaticMarkup(<SharedResult result={sampleResult()} onClose={noop} />);
+    expect(html).toContain('Shared result');
+    expect(html).toContain('Copy link');
+    expect(html).toContain('<polyline');
+  });
+});
