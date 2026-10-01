@@ -41,7 +41,8 @@ export function loadSettings(kv?: KV): Settings {
   try {
     getProviderInfo(s.provider);
   } catch {
-    return { ...s, provider: DEFAULT_SETTINGS.provider, model: DEFAULT_SETTINGS.model };
+    s.provider = DEFAULT_SETTINGS.provider;
+    s.model = DEFAULT_SETTINGS.model;
   }
   const clamp = (v: number, lo: number, hi: number, d: number) => Math.min(hi, Math.max(lo, Math.floor(v) || d));
   return {

@@ -25,8 +25,8 @@ describe('settings', () => {
     expect(loadSettings(kv)).toMatchObject({ provider: 'openai', runs: 10, keys: { openai: 'sk' } });
     kv.setItem(SETTINGS_KEY, JSON.stringify({ concurrency: 0, warmup: 99, timeoutSec: 1 }));
     expect(loadSettings(kv)).toMatchObject({ concurrency: 1, warmup: 5, timeoutSec: 5 });
-    kv.setItem(SETTINGS_KEY, JSON.stringify({ provider: 'gone' }));
-    expect(loadSettings(kv).provider).toBe('demo');
+    kv.setItem(SETTINGS_KEY, JSON.stringify({ provider: 'gone', runs: 50 }));
+    expect(loadSettings(kv)).toMatchObject({ provider: 'demo', model: 'fast', runs: 10 });
   });
 
   it('reports missing keys and base URLs', () => {
