@@ -4,6 +4,7 @@ import type { LiveUpdate } from '../../engine/runner.ts';
 import type { BenchmarkResult } from '../../engine/types.ts';
 import { getProviderInfo, parseTarget, PROVIDERS } from '../../providers/registry.ts';
 import { providerFor, suiteFor } from '../hooks/useBenchmark.ts';
+import { explainError } from '../lib/errors.ts';
 import { fmtCost, fmtMs, fmtTps } from '../lib/format.ts';
 import { missingConfig, type Settings } from '../lib/settings.ts';
 
@@ -201,7 +202,7 @@ export function RaceView({ settings, onSettings, onComplete }: Props) {
                       <td className="px-3 py-2">{fmtCost(e.result.metrics.costUsd)}</td>
                     </>
                   ) : (
-                    <td colSpan={7} className="px-3 py-2 font-sans text-red-300">{e.error}</td>
+                    <td colSpan={7} className="px-3 py-2 font-sans text-red-300">{explainError(e.error ?? 'failed', e.target.split(':')[0])}</td>
                   )}
                 </tr>
               ))}

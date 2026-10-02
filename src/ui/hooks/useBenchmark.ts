@@ -4,6 +4,7 @@ import type { BenchmarkResult, TimelinePoint } from '../../engine/types.ts';
 import { createProvider } from '../../providers/registry.ts';
 import { customSuite, getSuite, type PromptSuite } from '../../suites/index.ts';
 import type { GaugeState } from '../components/SpeedGauge.tsx';
+import { explainError } from '../lib/errors.ts';
 import { pickScale } from '../lib/gauge.ts';
 import type { Settings } from '../lib/settings.ts';
 
@@ -86,7 +87,7 @@ export function useBenchmark(onComplete: (r: BenchmarkResult) => void) {
           setState((s) => ({ ...s, status: 'idle' }));
           return;
         }
-        setState((s) => ({ ...s, status: 'error', error: err instanceof Error ? err.message : String(err) }));
+        setState((s) => ({ ...s, status: 'error', error: explainError(err instanceof Error ? err.message : String(err), settings.provider) }));
       }
     },
     [flush, onComplete],
