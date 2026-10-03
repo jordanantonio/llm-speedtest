@@ -51,7 +51,7 @@ llm-speedtest race --demo --markdown >> BENCHMARKS.md
 | `-p, --provider` | `demo`, `openai`, `anthropic`, `gemini`, `openrouter`, `groq`, `together`, `fireworks`, `mistral`, `deepseek`, `xai`, `vllm`, `lmstudio`, `ollama`, `custom` |
 | `-m, --model` | Model name. For `demo`: `fast`, `medium`, `slow`, `jittery` |
 | `-t, --targets` | 2–4 comma-separated `provider:model` pairs (race). Only the first colon splits, so `ollama:llama3.2:3b` works |
-| `-s, --suite` | `short`, `medium`, `long`, `json` (default `short`) |
+| `-s, --suite` | `short`, `medium`, `long`, `json`, or `all` to run every suite (default `short`) |
 | `--prompt` | Benchmark your own prompt instead of a suite |
 | `-n, --runs` | Repeat and average (shows ± spread) |
 | `-c, --concurrency` | Send runs in parallel waves of this size, to see how a server holds up under load |

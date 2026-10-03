@@ -24,7 +24,7 @@ Options
                           fireworks, mistral, deepseek, xai, vllm, lmstudio, ollama, custom
   -m, --model <name>      model name (demo: fast, medium, slow, jittery)
   -t, --targets <list>    2–4 comma-separated provider:model pairs (race)
-  -s, --suite <id>        short, medium, long, json            (default: short)
+  -s, --suite <id>        short, medium, long, json, all       (default: short)
       --prompt <text>     benchmark a custom prompt instead of a suite
   -n, --runs <n>          repeat and average                   (default: 1)
       --warmup <n>        unmeasured runs first                (default: 0)

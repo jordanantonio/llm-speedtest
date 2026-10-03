@@ -91,6 +91,7 @@ export function parseCli(argv: string[]): CliOptions {
   if (command === 'race' && (targets.length < 2 || targets.length > 4)) {
     throw new UsageError('race needs 2–4 comma-separated --targets, e.g. openai:gpt-4o,anthropic:claude-sonnet-4-0');
   }
+  if (command === 'race' && values.suite === 'all') throw new UsageError('--suite all works with run, not race');
   if (command === 'badge' && !positionals[1]) throw new UsageError('badge needs a results file: llm-speedtest badge results.json');
 
   return {

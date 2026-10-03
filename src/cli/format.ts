@@ -35,6 +35,17 @@ export function formatSummary(r: BenchmarkResult, c: Palette): string {
   return [title, '', `  ${big}`, '', ...rows.map(([k, v]) => `  ${c.dim(k.padEnd(width))}  ${v}`)].join('\n');
 }
 
+/** One row per prompt suite for a single target (`run --suite all`). */
+export function formatSuites(results: BenchmarkResult[], c: Palette): string {
+  const r0 = results[0];
+  const rows = results.map((r) => {
+    const m = r.metrics;
+    return [r.suite, n(m.ttftMs), n(m.decodeTps, 1), n(m.throughputTps, 1), n(m.itlP95Ms, 1), n(m.jitterMs, 1), `${m.inputTokens}/${m.outputTokens}`, n(m.totalMs / 1000, 2)];
+  });
+  return `${c.bold(c.cyan(`${r0.provider}:${r0.model}`))} ${c.dim('· all suites')}\n\n` +
+    table(['Suite', 'TTFT ms', 'Decode tok/s', 'E2E tok/s', 'p95 ITL ms', 'Jitter ms', 'Tok in/out', 'Total s'], rows, c);
+}
+
 const MEDALS = ['🥇', '🥈', '🥉', '4.'];
 
 /** Leaderboard table for a race. */
