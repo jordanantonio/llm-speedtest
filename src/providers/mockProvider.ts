@@ -3,8 +3,10 @@ import { estimateTokens } from '../engine/tokens.ts';
 import type { ChatRequest, Provider, StreamEvent } from './types.ts';
 
 export interface MockProfile {
-  /** Mean time to first token, ms. */
+  /** Mean time to first token for a tiny prompt, ms. */
   ttftMs: number;
+  /** Extra prefill time per 1K prompt tokens, ms (long prompts get slower first tokens). */
+  prefillMsPer1K: number;
   /** Mean decode speed, tokens/sec. */
   tps: number;
   /** Relative spread of each inter-token gap, 0..1. */
@@ -15,10 +17,10 @@ export interface MockProfile {
 }
 
 export const MOCK_PROFILES = {
-  fast: { ttftMs: 180, tps: 140, jitter: 0.15 },
-  medium: { ttftMs: 450, tps: 60, jitter: 0.25 },
-  slow: { ttftMs: 1200, tps: 18, jitter: 0.3 },
-  jittery: { ttftMs: 600, tps: 45, jitter: 0.9, stallChance: 0.04, stallMs: 400 },
+  fast: { ttftMs: 180, prefillMsPer1K: 60, tps: 140, jitter: 0.15 },
+  medium: { ttftMs: 450, prefillMsPer1K: 150, tps: 60, jitter: 0.25 },
+  slow: { ttftMs: 1200, prefillMsPer1K: 500, tps: 18, jitter: 0.3 },
+  jittery: { ttftMs: 600, prefillMsPer1K: 200, tps: 45, jitter: 0.9, stallChance: 0.04, stallMs: 400 },
 } satisfies Record<string, MockProfile>;
 
 export type MockProfileName = keyof typeof MOCK_PROFILES;
@@ -61,7 +63,8 @@ export function mockProvider(opts: MockOptions = {}): Provider {
       const spread = (base: number, j: number) => Math.max(0.5, base * (1 + j * (rand() * 2 - 1)));
       const n = Math.min(req.maxTokens, opts.maxOutputTokens ?? 160);
 
-      await clock.sleep(spread(profile.ttftMs, 0.2), signal);
+      const inputTokens = estimateTokens(req.prompt + (req.system ?? ''));
+      await clock.sleep(spread(profile.ttftMs + (inputTokens / 1000) * profile.prefillMsPer1K, 0.2), signal);
       for (let i = 0; i < n; i++) {
         if (i > 0) {
           let gap = spread(1000 / profile.tps, profile.jitter);
@@ -70,7 +73,7 @@ export function mockProvider(opts: MockOptions = {}): Provider {
         }
         yield { type: 'text', text: WORDS[i % WORDS.length], tokens: 1 };
       }
-      yield { type: 'usage', inputTokens: estimateTokens(req.prompt), outputTokens: n };
+      yield { type: 'usage', inputTokens, outputTokens: n };
     },
   };
 }

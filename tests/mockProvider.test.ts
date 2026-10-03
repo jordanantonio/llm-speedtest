@@ -32,6 +32,18 @@ describe('mockProvider', () => {
     expect(slow).toBeGreaterThan(5000);
   });
 
+  it('long prompts take longer to the first token (prefill)', async () => {
+    const ttft = async (prompt: string) => {
+      const clock = new VirtualClock();
+      for await (const _ of mockProvider({ clock, seed: 1 }).stream({ model: 'medium', prompt, maxTokens: 1 })) {
+        void _;
+        return clock.now();
+      }
+      return 0;
+    };
+    expect(await ttft('x'.repeat(16000))).toBeGreaterThan((await ttft('hi')) + 400);
+  });
+
   it('stops when aborted', async () => {
     const ac = new AbortController();
     const it = mockProvider({ clock: new VirtualClock(), seed: 1 }).stream({ model: 'fast', prompt: 'p', maxTokens: 50 }, ac.signal);
