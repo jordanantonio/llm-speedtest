@@ -159,6 +159,10 @@ export function RaceView({ settings, onSettings, onComplete }: Props) {
         </div>
       </section>
 
+      <p className="sr-only" aria-live="polite">
+        {running ? 'Race started.' : ranked.length ? `Race finished. Winner: ${ranked[0].target}.` : ''}
+      </p>
+
       {ranked.length > 0 && (
         <section aria-label="Podium" className="flex items-end justify-center gap-3 pt-4">
           {PODIUM.map(({ place, h, medal }) => {

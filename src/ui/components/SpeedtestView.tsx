@@ -51,6 +51,13 @@ export function SpeedtestView({ settings, onComplete, onOpenSettings }: Props) {
         disabled={!!blocker}
       />
 
+      <p className="sr-only" aria-live="polite">
+        {state.status === 'running' && !live ? 'Test started. Waiting for the first token.' : ''}
+        {state.status === 'done' && state.result
+          ? `Test complete. ${Math.round(state.result.metrics.decodeTps)} tokens per second decode, first token after ${Math.round(state.result.metrics.ttftMs)} milliseconds.`
+          : ''}
+      </p>
+
       {blocker && state.status === 'idle' && (
         <p className="text-center text-sm text-amber-300">
           {blocker}.{' '}
