@@ -4,4 +4,4 @@ coverage
 *.log
 .DS_Store
 speedtest-badge.svg
-results*.json
+/results*.json

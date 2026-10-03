@@ -1,0 +1,677 @@
+{
+  "tool": "llm-speedtest",
+  "version": 1,
+  "createdAt": "2026-12-20T00:12:03.035Z",
+  "results": [
+    {
+      "provider": "demo",
+      "model": "fast",
+      "suite": "short",
+      "startedAt": "2026-12-20T00:11:58.847Z",
+      "runs": 3,
+      "metrics": {
+        "ttftMs": 204.59,
+        "totalMs": 1394.69,
+        "decodeMs": 1190.04,
+        "inputTokens": 23,
+        "outputTokens": 160,
+        "tpotMs": 7.49,
+        "throughputTps": 114.75,
+        "decodeTps": 133.62,
+        "itlP50Ms": 7.7,
+        "itlP95Ms": 8.8,
+        "itlP99Ms": 9.13,
+        "jitterMs": 0.75,
+        "costUsd": 0,
+        "costPer1M": 0
+      },
+      "stdev": {
+        "ttftMs": 11.73,
+        "decodeTps": 1.18
+      },
+      "timeline": [
+        {
+          "t": 189.50341600000002,
+          "tokens": 1
+        },
+        {
+          "t": 197.39358299999998,
+          "tokens": 2
+        },
+        {
+          "t": 205.39425,
+          "tokens": 3
+        },
+        {
+          "t": 213.407375,
+          "tokens": 4
+        },
+        {
+          "t": 220.308625,
+          "tokens": 5
+        },
+        {
+          "t": 228.347875,
+          "tokens": 6
+        },
+        {
+          "t": 234.7335,
+          "tokens": 7
+        },
+        {
+          "t": 242.753041,
+          "tokens": 8
+        },
+        {
+          "t": 250.87591599999996,
+          "tokens": 9
+        },
+        {
+          "t": 259.043791,
+          "tokens": 10
+        },
+        {
+          "t": 265.899333,
+          "tokens": 11
+        },
+        {
+          "t": 273.96625,
+          "tokens": 12
+        },
+        {
+          "t": 281.964,
+          "tokens": 13
+        },
+        {
+          "t": 288.877375,
+          "tokens": 14
+        },
+        {
+          "t": 295.68479099999996,
+          "tokens": 15
+        },
+        {
+          "t": 303.279041,
+          "tokens": 16
+        },
+        {
+          "t": 311.347083,
+          "tokens": 17
+        },
+        {
+          "t": 319.285708,
+          "tokens": 18
+        },
+        {
+          "t": 326.29166599999996,
+          "tokens": 19
+        },
+        {
+          "t": 334.356583,
+          "tokens": 20
+        },
+        {
+          "t": 342.372958,
+          "tokens": 21
+        },
+        {
+          "t": 349.327166,
+          "tokens": 22
+        },
+        {
+          "t": 357.383125,
+          "tokens": 23
+        },
+        {
+          "t": 364.047666,
+          "tokens": 24
+        },
+        {
+          "t": 370.633125,
+          "tokens": 25
+        },
+        {
+          "t": 377.056291,
+          "tokens": 26
+        },
+        {
+          "t": 382.836,
+          "tokens": 27
+        },
+        {
+          "t": 390.896625,
+          "tokens": 28
+        },
+        {
+          "t": 398.87341599999996,
+          "tokens": 29
+        },
+        {
+          "t": 405.756833,
+          "tokens": 30
+        },
+        {
+          "t": 412.641125,
+          "tokens": 31
+        },
+        {
+          "t": 420.79587499999997,
+          "tokens": 32
+        },
+        {
+          "t": 428.870291,
+          "tokens": 33
+        },
+        {
+          "t": 436.124125,
+          "tokens": 34
+        },
+        {
+          "t": 442.477333,
+          "tokens": 35
+        },
+        {
+          "t": 450.509708,
+          "tokens": 36
+        },
+        {
+          "t": 457.407916,
+          "tokens": 37
+        },
+        {
+          "t": 464.616791,
+          "tokens": 38
+        },
+        {
+          "t": 472.590041,
+          "tokens": 39
+        },
+        {
+          "t": 480.582416,
+          "tokens": 40
+        },
+        {
+          "t": 487.50958299999996,
+          "tokens": 41
+        },
+        {
+          "t": 495.49100000000004,
+          "tokens": 42
+        },
+        {
+          "t": 501.69599999999997,
+          "tokens": 43
+        },
+        {
+          "t": 508.580041,
+          "tokens": 44
+        },
+        {
+          "t": 516.589875,
+          "tokens": 45
+        },
+        {
+          "t": 524.3347080000001,
+          "tokens": 46
+        },
+        {
+          "t": 532.215375,
+          "tokens": 47
+        },
+        {
+          "t": 538.559666,
+          "tokens": 48
+        },
+        {
+          "t": 545.3705,
+          "tokens": 49
+        },
+        {
+          "t": 552.246333,
+          "tokens": 50
+        },
+        {
+          "t": 559.12275,
+          "tokens": 51
+        },
+        {
+          "t": 566.908083,
+          "tokens": 52
+        },
+        {
+          "t": 574.9022500000001,
+          "tokens": 53
+        },
+        {
+          "t": 582.910208,
+          "tokens": 54
+        },
+        {
+          "t": 592.2107080000001,
+          "tokens": 55
+        },
+        {
+          "t": 598.678208,
+          "tokens": 56
+        },
+        {
+          "t": 607.78425,
+          "tokens": 57
+        },
+        {
+          "t": 614.3497910000001,
+          "tokens": 58
+        },
+        {
+          "t": 623.550208,
+          "tokens": 59
+        },
+        {
+          "t": 630.456083,
+          "tokens": 60
+        },
+        {
+          "t": 636.754166,
+          "tokens": 61
+        },
+        {
+          "t": 643.5746250000001,
+          "tokens": 62
+        },
+        {
+          "t": 650.3942910000001,
+          "tokens": 63
+        },
+        {
+          "t": 658.333125,
+          "tokens": 64
+        },
+        {
+          "t": 666.271208,
+          "tokens": 65
+        },
+        {
+          "t": 674.231666,
+          "tokens": 66
+        },
+        {
+          "t": 681.014083,
+          "tokens": 67
+        },
+        {
+          "t": 688.979958,
+          "tokens": 68
+        },
+        {
+          "t": 698.043125,
+          "tokens": 69
+        },
+        {
+          "t": 704.8425410000001,
+          "tokens": 70
+        },
+        {
+          "t": 712.7649580000001,
+          "tokens": 71
+        },
+        {
+          "t": 719.570875,
+          "tokens": 72
+        },
+        {
+          "t": 727.600083,
+          "tokens": 73
+        },
+        {
+          "t": 735.2799160000001,
+          "tokens": 74
+        },
+        {
+          "t": 742.1560410000001,
+          "tokens": 75
+        },
+        {
+          "t": 751.2704160000001,
+          "tokens": 76
+        },
+        {
+          "t": 759.245708,
+          "tokens": 77
+        },
+        {
+          "t": 768.3570410000001,
+          "tokens": 78
+        },
+        {
+          "t": 776.348791,
+          "tokens": 79
+        },
+        {
+          "t": 784.419625,
+          "tokens": 80
+        },
+        {
+          "t": 791.284583,
+          "tokens": 81
+        },
+        {
+          "t": 799.243291,
+          "tokens": 82
+        },
+        {
+          "t": 806.0897080000001,
+          "tokens": 83
+        },
+        {
+          "t": 814.002958,
+          "tokens": 84
+        },
+        {
+          "t": 820.849375,
+          "tokens": 85
+        },
+        {
+          "t": 828.8173750000001,
+          "tokens": 86
+        },
+        {
+          "t": 836.7564160000001,
+          "tokens": 87
+        },
+        {
+          "t": 844.69525,
+          "tokens": 88
+        },
+        {
+          "t": 853.3970830000001,
+          "tokens": 89
+        },
+        {
+          "t": 861.11125,
+          "tokens": 90
+        },
+        {
+          "t": 867.958166,
+          "tokens": 91
+        },
+        {
+          "t": 875.819375,
+          "tokens": 92
+        },
+        {
+          "t": 882.665291,
+          "tokens": 93
+        },
+        {
+          "t": 889.48275,
+          "tokens": 94
+        },
+        {
+          "t": 897.442041,
+          "tokens": 95
+        },
+        {
+          "t": 904.282958,
+          "tokens": 96
+        },
+        {
+          "t": 912.0573330000001,
+          "tokens": 97
+        },
+        {
+          "t": 920.0159160000001,
+          "tokens": 98
+        },
+        {
+          "t": 926.847666,
+          "tokens": 99
+        },
+        {
+          "t": 934.7999580000001,
+          "tokens": 100
+        },
+        {
+          "t": 942.762458,
+          "tokens": 101
+        },
+        {
+          "t": 949.2431660000001,
+          "tokens": 102
+        },
+        {
+          "t": 958.3162910000001,
+          "tokens": 103
+        },
+        {
+          "t": 965.122166,
+          "tokens": 104
+        },
+        {
+          "t": 972.647375,
+          "tokens": 105
+        },
+        {
+          "t": 980.645375,
+          "tokens": 106
+        },
+        {
+          "t": 987.4837080000001,
+          "tokens": 107
+        },
+        {
+          "t": 994.27375,
+          "tokens": 108
+        },
+        {
+          "t": 1001.087875,
+          "tokens": 109
+        },
+        {
+          "t": 1009.0267910000001,
+          "tokens": 110
+        },
+        {
+          "t": 1015.842166,
+          "tokens": 111
+        },
+        {
+          "t": 1022.6575410000002,
+          "tokens": 112
+        },
+        {
+          "t": 1030.599041,
+          "tokens": 113
+        },
+        {
+          "t": 1038.52775,
+          "tokens": 114
+        },
+        {
+          "t": 1044.883375,
+          "tokens": 115
+        },
+        {
+          "t": 1052.2195829999998,
+          "tokens": 116
+        },
+        {
+          "t": 1059.05875,
+          "tokens": 117
+        },
+        {
+          "t": 1064.766291,
+          "tokens": 118
+        },
+        {
+          "t": 1072.7140829999998,
+          "tokens": 119
+        },
+        {
+          "t": 1079.548083,
+          "tokens": 120
+        },
+        {
+          "t": 1086.399166,
+          "tokens": 121
+        },
+        {
+          "t": 1093.973458,
+          "tokens": 122
+        },
+        {
+          "t": 1101.920666,
+          "tokens": 123
+        },
+        {
+          "t": 1109.736625,
+          "tokens": 124
+        },
+        {
+          "t": 1118.6193329999999,
+          "tokens": 125
+        },
+        {
+          "t": 1125.450625,
+          "tokens": 126
+        },
+        {
+          "t": 1133.4072079999999,
+          "tokens": 127
+        },
+        {
+          "t": 1141.373458,
+          "tokens": 128
+        },
+        {
+          "t": 1148.207375,
+          "tokens": 129
+        },
+        {
+          "t": 1155.046875,
+          "tokens": 130
+        },
+        {
+          "t": 1161.903083,
+          "tokens": 131
+        },
+        {
+          "t": 1169.864083,
+          "tokens": 132
+        },
+        {
+          "t": 1176.714041,
+          "tokens": 133
+        },
+        {
+          "t": 1183.393,
+          "tokens": 134
+        },
+        {
+          "t": 1189.8565409999999,
+          "tokens": 135
+        },
+        {
+          "t": 1196.679875,
+          "tokens": 136
+        },
+        {
+          "t": 1203.494625,
+          "tokens": 137
+        },
+        {
+          "t": 1212.5606659999999,
+          "tokens": 138
+        },
+        {
+          "t": 1220.503541,
+          "tokens": 139
+        },
+        {
+          "t": 1229.6082079999999,
+          "tokens": 140
+        },
+        {
+          "t": 1236.466125,
+          "tokens": 141
+        },
+        {
+          "t": 1243.301583,
+          "tokens": 142
+        },
+        {
+          "t": 1251.2706249999999,
+          "tokens": 143
+        },
+        {
+          "t": 1258.133208,
+          "tokens": 144
+        },
+        {
+          "t": 1264.989083,
+          "tokens": 145
+        },
+        {
+          "t": 1272.9558749999999,
+          "tokens": 146
+        },
+        {
+          "t": 1279.8352909999999,
+          "tokens": 147
+        },
+        {
+          "t": 1287.832208,
+          "tokens": 148
+        },
+        {
+          "t": 1294.692541,
+          "tokens": 149
+        },
+        {
+          "t": 1301.5443329999998,
+          "tokens": 150
+        },
+        {
+          "t": 1309.5278329999999,
+          "tokens": 151
+        },
+        {
+          "t": 1316.418625,
+          "tokens": 152
+        },
+        {
+          "t": 1324.3908749999998,
+          "tokens": 153
+        },
+        {
+          "t": 1332.3554159999999,
+          "tokens": 154
+        },
+        {
+          "t": 1340.3247079999999,
+          "tokens": 155
+        },
+        {
+          "t": 1348.296666,
+          "tokens": 156
+        },
+        {
+          "t": 1355.1638329999998,
+          "tokens": 157
+        },
+        {
+          "t": 1362.0038749999999,
+          "tokens": 158
+        },
+        {
+          "t": 1368.845875,
+          "tokens": 159
+        },
+        {
+          "t": 1375.690458,
+          "tokens": 160
+        }
+      ],
+      "text": "Large language model inference speed depends on two phases. Prefill processes the whole prompt in parallel and sets the time to first token. Decode then emits one token at a time, so memory bandwidth and batch size bound tokens per second. Network buffering, queueing and speculative decoding all show up as jitter between tokens.Large language model inference speed depends on two phases. Prefill processes the whole prompt in parallel and sets the time to first token. Decode then emits one token at a time, so memory bandwidth and batch size bound tokens per second. Network buffering, queueing and speculative decoding all show up as jitter between tokens.Large language model inference speed depends on two phases. Prefill processes the whole prompt in parallel and sets the time to first token. Decode then emits one token at a time, so memory bandwidth and batch size bound tokens per second. Network buffering, queueing and speculative decoding all show up as jitter"
+    }
+  ]
+}

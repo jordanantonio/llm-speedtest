@@ -2,6 +2,10 @@
 
 **Speedtest.net for LLM inference.** Hit GO and watch tokens stream in on a live speedometer, then get the numbers that matter: time to first token, decode speed, inter-token latency percentiles, jitter, total latency and cost. Works with OpenAI, Anthropic, Gemini, OpenRouter, Groq, Together, Fireworks, Mistral, DeepSeek, xAI, vLLM, LM Studio, Ollama and any OpenAI-compatible endpoint.
 
+<p align="center">
+  <img src="docs/example-badge.svg" alt="Example result card: demo:fast, decode tokens per second, TTFT, jitter and a throughput sparkline" width="560">
+</p>
+
 It ships as two things that share one benchmark engine:
 
 - **A web app**: radial gauge, live token-arrival chart, 2–4 model race mode, history and leaderboard, shareable SVG result cards. Bring your own key; it stays in your browser.
@@ -41,6 +45,9 @@ llm-speedtest race --demo
 llm-speedtest run --demo --out results.json
 llm-speedtest badge results.json --out speedtest-badge.svg
 
+# A race report becomes a leaderboard card
+llm-speedtest race --demo --json > race.json && llm-speedtest badge race.json --out race.svg
+
 # Machine-readable output
 llm-speedtest run --demo --json
 llm-speedtest race --demo --markdown >> BENCHMARKS.md
@@ -66,6 +73,8 @@ llm-speedtest race --demo --markdown >> BENCHMARKS.md
 | `--no-color` | Plain output (`NO_COLOR` is honored too) |
 
 API keys come from `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `GROQ_API_KEY`, `TOGETHER_API_KEY`, `FIREWORKS_API_KEY`, `MISTRAL_API_KEY`, `DEEPSEEK_API_KEY`, `XAI_API_KEY` and `CUSTOM_API_KEY`. Ollama honors `OLLAMA_HOST`. Run `llm-speedtest providers` and `llm-speedtest suites` to list what's available.
+
+<p align="center"><img src="docs/example-race.svg" alt="Example race leaderboard card" width="560"></p>
 
 Exit codes: `0` success, `1` the run failed (or every racer failed), `2` usage error.
 
