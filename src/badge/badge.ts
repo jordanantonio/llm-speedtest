@@ -1,4 +1,4 @@
-import { throughputSeries } from '../engine/series.ts';
+import { autoBuckets, throughputSeries } from '../engine/series.ts';
 import type { BenchmarkResult } from '../engine/types.ts';
 
 const FONT = `font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif"`;
@@ -16,7 +16,7 @@ function truncate(s: string, max: number): string {
 const num = (n: number, d = 0) => (Number.isFinite(n) ? n.toFixed(d) : '—');
 
 function sparkline(r: BenchmarkResult, x: number, y: number, w: number, h: number): string {
-  const s = throughputSeries(r.timeline, 48);
+  const s = throughputSeries(r.timeline, autoBuckets(r.timeline));
   if (s.length < 2) return '';
   const max = Math.max(...s.map((p) => p.tps)) || 1;
   const pts = s.map((p, i) => `${(x + (i / (s.length - 1)) * w).toFixed(1)},${(y + h - (p.tps / max) * h).toFixed(1)}`);

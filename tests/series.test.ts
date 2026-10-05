@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { itlSeries, throughputSeries } from '../src/engine/series.ts';
+import { autoBuckets, itlSeries, throughputSeries } from '../src/engine/series.ts';
 
 const steady = Array.from({ length: 101 }, (_, i) => ({ t: 200 + i * 10, tokens: i + 1 }));
 
@@ -21,6 +21,13 @@ describe('series', () => {
   it('returns nothing for degenerate timelines', () => {
     expect(throughputSeries([])).toEqual([]);
     expect(throughputSeries([{ t: 5, tokens: 1 }])).toEqual([]);
+  });
+
+  it('autoBuckets keeps about 8 tokens per bucket within bounds', () => {
+    expect(autoBuckets(steady)).toBe(12);
+    expect(autoBuckets(steady.slice(0, 10))).toBe(8);
+    expect(autoBuckets(Array.from({ length: 2000 }, (_, i) => ({ t: i, tokens: i + 1 })))).toBe(48);
+    expect(autoBuckets([])).toBe(8);
   });
 
   it('itlSeries reports ms per token', () => {

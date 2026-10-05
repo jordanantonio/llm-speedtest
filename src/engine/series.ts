@@ -26,6 +26,15 @@ export function throughputSeries(timeline: readonly TimelinePoint[], buckets = 4
   return out;
 }
 
+/**
+ * Bucket count that keeps ~8 tokens per bucket, so integer token arrivals
+ * don't alias into a zig-zag line, clamped to [min, max].
+ */
+export function autoBuckets(timeline: readonly TimelinePoint[], min = 8, max = 48): number {
+  const tokens = (timeline.at(-1)?.tokens ?? 0) - (timeline[0]?.tokens ?? 0);
+  return Math.max(min, Math.min(max, Math.floor(tokens / 8)));
+}
+
 /** Inter-token gaps (ms per token) for each arrival after the first. */
 export function itlSeries(timeline: readonly TimelinePoint[]): SeriesPoint[] {
   const out: SeriesPoint[] = [];

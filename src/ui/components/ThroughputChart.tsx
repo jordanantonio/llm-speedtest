@@ -1,5 +1,5 @@
 import { useId, useMemo } from 'react';
-import { itlSeries, throughputSeries } from '../../engine/series.ts';
+import { autoBuckets, itlSeries, throughputSeries } from '../../engine/series.ts';
 import type { TimelinePoint } from '../../engine/types.ts';
 
 interface Props {
@@ -16,8 +16,7 @@ const ITL_H = 40;
 export function ThroughputChart({ timeline, durationMs }: Props) {
   const id = useId();
   const { tps, itl, maxTps, maxItl, end } = useMemo(() => {
-    const buckets = Math.max(2, Math.min(60, timeline.length - 1));
-    const tps = throughputSeries(timeline, buckets);
+    const tps = throughputSeries(timeline, autoBuckets(timeline, 2, 60));
     const itl = itlSeries(timeline);
     return {
       tps,
