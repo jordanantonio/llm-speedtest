@@ -24,3 +24,9 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: CLI smoke test (demo provider)
+        run: |
+          node dist/cli/cli/index.js run --demo --runs 2 --no-color
+          node dist/cli/cli/index.js race --demo --max-tokens 40 --out race.json --no-color
+          node dist/cli/cli/index.js badge race.json --out race.svg
+          grep -q '<svg' race.svg
