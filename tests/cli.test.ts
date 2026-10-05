@@ -76,3 +76,12 @@ describe('cli main', () => {
     expect(h.out()).toContain('Usage');
   });
 });
+
+describe('version', () => {
+  it('matches package.json', async () => {
+    const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+    const t = io();
+    expect(await main(['--version'], t.io)).toBe(0);
+    expect(t.out().trim()).toBe(pkg.version);
+  });
+});

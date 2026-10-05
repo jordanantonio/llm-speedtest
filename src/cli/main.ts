@@ -8,7 +8,7 @@ import { runCommand } from './commands/run.ts';
 import type { IO } from './context.ts';
 import { table } from './format.ts';
 
-export const VERSION = '0.1.0';
+export const VERSION = '1.1.0';
 
 export const HELP = `llm-speedtest — speedtest for LLM inference
 
