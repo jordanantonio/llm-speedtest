@@ -72,12 +72,12 @@ function leaderboardCard(results: BenchmarkResult[]): string {
   const max = Math.max(...sorted.map((r) => r.metrics.throughputTps)) || 1;
   const rows = sorted.map((r, i) => {
     const y = top + i * rowH;
-    const barW = Math.max(2, (r.metrics.throughputTps / max) * 220);
+    const barW = Math.max(2, (r.metrics.throughputTps / max) * 120);
     const medal = ['#fbbf24', '#cbd5e1', '#d97706'][i] ?? C.dim;
     return (
       `<text x="24" y="${y + 22}" ${MONO} font-size="14" font-weight="700" fill="${medal}">${i + 1}</text>` +
-      `<text x="48" y="${y + 22}" ${FONT} font-size="13" fill="${C.text}">${escapeXml(truncate(`${r.provider}:${r.model}`, 30))}</text>` +
-      `<rect x="270" y="${y + 10}" width="${barW.toFixed(1)}" height="16" rx="4" fill="url(#g)"/>` +
+      `<text x="48" y="${y + 22}" ${FONT} font-size="13" fill="${C.text}">${escapeXml(truncate(`${r.provider}:${r.model}`, 26))}</text>` +
+      `<rect x="256" y="${y + 10}" width="${barW.toFixed(1)}" height="16" rx="4" fill="url(#g)"/>` +
       `<text x="536" y="${y + 22}" ${MONO} font-size="12" fill="${C.text}" text-anchor="end">${num(r.metrics.throughputTps, 1)} tok/s · ${num(r.metrics.ttftMs)}ms</text>`
     );
   });

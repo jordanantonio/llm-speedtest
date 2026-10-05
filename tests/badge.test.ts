@@ -41,3 +41,12 @@ describe('renderBadge', () => {
     expect(escapeXml(`<'&">`)).toBe('&lt;&apos;&amp;&quot;&gt;');
   });
 });
+
+describe('leaderboard layout', () => {
+  it('keeps the longest bar clear of the right-aligned value labels', () => {
+    const svg = renderBadge([sampleResult(), sampleResult({ model: 'other' })]);
+    const bars = [...svg.matchAll(/<rect x="(\d+)" y="\d+" width="([\d.]+)" height="16"/g)].map((m) => Number(m[1]) + Number(m[2]));
+    // value text is right-anchored at 536 and is at most ~140px wide in 12px monospace
+    for (const end of bars) expect(end).toBeLessThanOrEqual(536 - 145);
+  });
+});
